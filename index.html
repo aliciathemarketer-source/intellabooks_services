@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntellaBooks - Your Silent Partner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #013356;
+            --gold: #D4AF37;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F7;
+            --dark-gray: #1D1D1F;
+            --accent: #0071E3;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+            background: var(--white);
+            color: var(--dark-gray);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 0.875rem;
+            color: #86868B;
+            font-weight: 300;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            max-width: 1200px;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        p, li {
+            font-size: clamp(1.125rem, 2vw, 1.5rem);
+            font-weight: 300;
+            line-height: 1.5;
+            color: #6E6E73;
+        }
+
+        .accent-gold {
+            color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+            color: #6E6E73;
+            max-width: 800px;
+            text-align: center;
+            margin-top: 1rem;
+            font-weight: 300;
+        }
+
+        /* Slide 1 - Opening */
+        .slide-1 {
+            background: linear-gradient(135deg, var(--navy) 0%, #024A77 100%);
+        }
+
+        .slide-1 h1,
+        .slide-1 .hero-subtitle {
+            color: var(--white);
+        }
+
+        .hourglass-icon {
+            font-size: 6rem;
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Problem Slides */
+        .problem-slide {
+            background: var(--light-gray);
+        }
+
+        .problem-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            max-width: 900px;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .problem-icon {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Transition */
+        .slide-5 {
+            background: linear-gradient(to bottom, var(--light-gray) 0%, var(--white) 100%);
+        }
+
+        .key-icon {
+            font-size: 5rem;
+            margin: 2rem 0;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3)); }
+            50% { filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.6)); }
+        }
+
+        /* Hero Product */
+        .slide-6 {
+            background: var(--navy);
+        }
+
+        .slide-6 h1,
+        .slide-6 .hero-subtitle {
+            color: var(--white);
+        }
+
+        .dashboard-mockup {
+            width: 90%;
+            max-width: 1200px;
+            margin-top: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            background: white;
+        }
+
+        .dashboard-mockup img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            width: 100%;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .tech-note {
+            font-size: 0.875rem;
+            color: #86868B;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        /* Pricing Card */
+        .pricing-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            max-width: 800px;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .price-highlight {
+            font-size: 1.25rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+
+        .price-number {
+            font-size: 1.125rem;
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        /* Tier Cards */
+        .tier-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            width: 100%;
+            margin-top: 3rem;
+        }
+
+        .tier-card {
+            background: white;
+            padding: 3rem 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tier-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+        }
+
+        .tier-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--navy);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .tier-card.growth .tier-badge {
+            background: var(--accent);
+        }
+
+        .tier-card.elite .tier-badge {
+            background: var(--gold);
+        }
+
+        .tier-title {
+            font-size: 2rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .tier-subtitle {
+            font-size: 1rem;
+            color: #6E6E73;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .tier-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .tier-price-note {
+            font-size: 0.875rem;
+            color: #86868B;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tier-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .tier-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #F5F5F7;
+            display: flex;
+            align-items: flex-start;
+            font-size: 1rem;
+        }
+
+        .tier-features li:last-child {
+            border-bottom: none;
+        }
+
+        .tier-features li::before {
+            content: "✓";
+            color: var(--accent);
+            font-weight: 700;
+            margin-right: 0.75rem;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .tier-for {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .tier-for p {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--navy);
+        }
+
+        /* Comparison Grid */
+        .comparison-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            width: 100%;
+            margin-top: 3rem;
+        }
+
+        .comparison-side {
+            padding: 3rem;
+            border-radius: 24px;
+        }
+
+        .comparison-side.old {
+            background: #F5F5F7;
+        }
+
+        .comparison-side.new {
+            background: linear-gradient(135deg, var(--navy) 0%, #024A77 100%);
+            color: white;
+        }
+
+        .comparison-side h3 {
+            margin-bottom: 2rem;
+        }
+
+        .comparison-side.new h3,
+        .comparison-side.new p,
+        .comparison-side.new li {
+            color: white;
+        }
+
+        .comparison-list {
+            list-style: none;
+        }
+
+        .comparison-list li {
+            padding: 0.75rem 0;
+            display: flex;
+            align-items: center;
+            font-size: 1.125rem;
+        }
+
+        .comparison-list li::before {
+            content: "•";
+            margin-right: 1rem;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .comparison-side.old li::before {
+            color: #FF3B30;
+        }
+
+        .comparison-side.new li::before {
+            color: var(--gold);
+        }
+
+        .bottom-line {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        /* Proof Slide */
+        .slide-14 {
+            background: linear-gradient(135deg, #1D1D1F 0%, var(--navy) 100%);
+        }
+
+        .slide-14 h2,
+        .slide-14 p {
+            color: white;
+        }
+
+        /* Navigation */
+        .nav-dots {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #D2D2D7;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: var(--navy);
+            transform: scale(1.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .comparison-split {
+                grid-template-columns: 1fr;
+            }
+
+            .tier-container {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Dots -->
+    <div class="nav-dots" id="navDots"></div>
+
+    <!-- Slide 1: Opening -->
+    <div class="slide slide-1">
+        <div class="slide-number">01</div>
+        <div class="hourglass-icon">⏳</div>
+        <h1>Your Time Is Worth <span class="accent-gold">$1,000/Hour</span></h1>
+        <p class="hero-subtitle">Let us handle the heavy lifting so you can focus on what you love—and scale your business.</p>
+    </div>
+
+    <!-- Slide 2: Your Team Needs Backup -->
+    <div class="slide slide-2 problem-slide">
+        <div class="slide-number">02</div>
+        <h2>Your Team Needs Backup</h2>
+        <div class="problem-card">
+            <div class="problem-icon">⏰</div>
+            <h3>Your people are amazing at what they do. But they can't be everywhere at once.</h3>
+            <p>When your team clocks out at 5pm, your clients are still calling at 7pm. Leads are texting on Saturday. Opportunities are happening around the clock. You need a silent partner that works the hours your team can't—so they can focus on what they do best.</p>
+        </div>
+    </div>
+
+    <!-- Slide 3: The Challenge of Scaling -->
+    <div class="slide slide-3 problem-slide">
+        <div class="slide-number">03</div>
+        <h2>The Challenge of Scaling</h2>
+        <div class="problem-card">
+            <div class="problem-icon">📊</div>
+            <h3>Growing your team is expensive—and slow.</h3>
+            <p style="margin-bottom: 1.5rem;">To add real capacity, you're looking at:</p>
+            <ul style="list-style: none; margin: 1rem 0;">
+                <li style="padding: 0.5rem 0;">• <strong>$2,400 - $4,000/month</strong> for each new hire</li>
+                <li style="padding: 0.5rem 0;">• Weeks of recruiting, interviewing, onboarding</li>
+                <li style="padding: 0.5rem 0;">• Training time before they're fully productive</li>
+                <li style="padding: 0.5rem 0;">• Coverage gaps during vacation, sick days, turnover</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Slide 4: Scaling Requires Support -->
+    <div class="slide slide-4 problem-slide">
+        <div class="slide-number">04</div>
+        <h2>Scaling Requires Support</h2>
+        <div class="problem-card">
+            <div class="problem-icon">🚀</div>
+            <h3>Your vision is bigger than your current team can handle alone.</h3>
+            <p>Opening new offices? Serving more clients? Growing your territory? You need systems that scale as fast as your ambition—without overwhelming your people. You need a teammate that never gets tired, never needs training, and makes everyone's job easier.</p>
+        </div>
+    </div>
+
+    <!-- Slide 5: Transition -->
+    <div class="slide slide-5">
+        <div class="slide-number">05</div>
+        <h2>What if you had a silent partner who worked<br>24/7, never forgot a detail, and made your team unstoppable?</h2>
+        <div class="key-icon">🔑</div>
+    </div>
+
+    <!-- Slide 6: Hero Product -->
+    <div class="slide slide-6">
+        <div class="slide-number">06</div>
+        <h1>IntellaBooks</h1>
+        <p class="hero-subtitle">Your Silent Partner</p>
+        <p class="hero-subtitle" style="font-size: 1.25rem; margin-top: 0.5rem;">Always on. Always learning. Infinitely scalable.</p>
+        <div class="dashboard-mockup">
+            <img src="/mnt/user-data/uploads/1769889774149_image.png" alt="IntellaBooks Dashboard" style="width: 100%; height: auto; display: block;">
+        </div>
+    </div>
+
+    <!-- Slide 7: What It Does -->
+    <div class="slide slide-7">
+        <div class="slide-number">07</div>
+        <h2>Think of It As Your Perfect Team Member</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📞</div>
+                <h3>Answers Every Call & Text</h3>
+                <p>AI voice technology picks up in 2 rings, day or night. Clients hear a friendly voice, get their questions answered, and book appointments instantly.</p>
+                <p class="tech-note">Powered by advanced conversational AI</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>Captures Every Detail</h3>
+                <p>Every conversation, every client preference, every promise made—it all gets added to your CRM automatically. Then uses those details to personalize every email and text, making each client feel like they're your only client.</p>
+                <p class="tech-note">Smart CRM population & dynamic personalization</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💌</div>
+                <h3>Follows Up Forever</h3>
+                <p>Sends texts, emails, even physical cards and letters automatically. Your clients feel valued without you lifting a finger.</p>
+                <p class="tech-note">Omni-channel nurture automation</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Pricing -->
+    <div class="slide slide-8 problem-slide">
+        <div class="slide-number">08</div>
+        <h2>Pricing That Makes Sense</h2>
+        <div class="pricing-card">
+            <p style="margin-bottom: 1.5rem; font-size: 1.125rem;">We keep it simple. Pay by the hour, just like you would for a team member—except this one works around the clock and makes everyone's life easier.</p>
+            
+            <div class="price-highlight">Here's the best part:</div>
+            <ul style="list-style: none; margin: 1.5rem 0;">
+                <li class="price-number" style="padding: 0.75rem 0;">📞 15¢ per minute for calls (totally reasonable)</li>
+                <li class="price-number" style="padding: 0.75rem 0;">🎁 First 1,000 minutes FREE every month (that's over 16 hours!)</li>
+            </ul>
+
+            <div style="background: var(--light-gray); padding: 2rem; border-radius: 16px; margin-top: 2rem; text-align: center;">
+                <h3 style="color: var(--navy); margin-bottom: 1rem;">Adding Another Person</h3>
+                <p class="price-number">$15-$25/hour + benefits</p>
+                <p style="margin-top: 1rem;">Works 40 hours/week, needs time off, limited to one location</p>
+                
+                <div style="margin: 2rem 0; font-size: 2rem;">VS</div>
+                
+                <h3 style="color: var(--gold); margin-bottom: 1rem;">Adding IntellaBooks</h3>
+                <p class="price-number" style="color: var(--gold);">$15-$25/hour (based on what you need)</p>
+                <p style="margin-top: 1rem;">Available 24/7/365, handles unlimited volume, supports your whole team</p>
+            </div>
+
+            <p style="margin-top: 2rem; text-align: center; font-style: italic; font-size: 1.125rem; color: var(--navy); font-weight: 600;">Pick the level that fits where you are today →</p>
+        </div>
+    </div>
+
+    <!-- Slide 9: Core Tier -->
+    <div class="slide slide-9">
+        <div class="slide-number">09</div>
+        <h2>The Three Levels: Your Choice, Your Growth</h2>
+        <div class="tier-container">
+            <div class="tier-card core">
+                <div class="tier-badge">FOUNDATION</div>
+                <h3 class="tier-title">Core</h3>
+                <p class="tier-subtitle">Everything you need to never miss another opportunity</p>
+                <div class="tier-price">$15<span style="font-size: 1.25rem; font-weight: 400;">/hour</span></div>
+                <p class="tier-price-note">Your always-on teammate who never needs a break</p>
+                
+                <ul class="tier-features">
+                    <li>AI answers all your calls (sounds natural, books appointments)</li>
+                    <li>Automatic text message follow-ups</li>
+                    <li>Your business command center (tracks every client interaction)</li>
+                    <li>Instant calendar booking (connects to Google/Outlook)</li>
+                    <li>Email automation</li>
+                    <li>First 1,000 call minutes FREE, then 15¢/min</li>
+                </ul>
+
+                <div class="tier-for">
+                    <p>"You're ready to stop missing calls and start capturing every lead"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Growth Tier -->
+    <div class="slide slide-10">
+        <div class="slide-number">10</div>
+        <div class="tier-container">
+            <div class="tier-card growth">
+                <div class="tier-badge">FULL-SERVICE MARKETING</div>
+                <h3 class="tier-title">Growth</h3>
+                <p class="tier-subtitle">When you're ready to nurture clients like never before</p>
+                <div class="tier-price">$20<span style="font-size: 1.25rem; font-weight: 400;">/hour</span></div>
+                <p class="tier-price-note">Your complete marketing team</p>
+                
+                <p style="text-align: center; font-weight: 600; color: var(--navy); margin-bottom: 1rem;">Everything in Core, PLUS:</p>
+                
+                <ul class="tier-features">
+                    <li><strong>Social Media Management</strong> - Consistent posting, engagement, community building across platforms</li>
+                    <li><strong>Professional Email & SMS Design</strong> - Beautiful templates that convert (not generic basics)</li>
+                    <li><strong>Custom Email Designs</strong> - Branded monthly newsletters that match your identity perfectly</li>
+                    <li><strong>Physical Marketing Materials</strong> - Business cards, flyers, signage for your locations</li>
+                    <li><strong>Priority Support</strong> - Faster response when you need help</li>
+                    <li>First 1,000 call minutes FREE, then 15¢/min</li>
+                </ul>
+
+                <div class="tier-for">
+                    <p>"You want a full-service marketing team nurturing your clients at scale"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Elite Tier -->
+    <div class="slide slide-11">
+        <div class="slide-number">11</div>
+        <div class="tier-container">
+            <div class="tier-card elite">
+                <div class="tier-badge">SOCIAL & ADS POWERHOUSE</div>
+                <h3 class="tier-title">Elite</h3>
+                <p class="tier-subtitle">When you're building an empire, not just a business</p>
+                <div class="tier-price">$25<span style="font-size: 1.25rem; font-weight: 400;">/hour</span></div>
+                <p class="tier-price-note">Your unfair advantage</p>
+                
+                <p style="text-align: center; font-weight: 600; color: var(--navy); margin-bottom: 1rem;">Everything in Growth, PLUS:</p>
+                
+                <ul class="tier-features">
+                    <li><strong>Professional Ad Management</strong> - We run your Facebook & Google ads with expert testing, tracking, and optimization</li>
+                    <li><strong>Lookalike Targeting</strong> - We model your best existing clients to find more people just like them for your ads</li>
+                    <li><strong>A/B Testing</strong> - We constantly improve what's working based on real data</li>
+                    <li><strong>Your Own Developer Team</strong> - We build custom tools and integrations specifically for your business</li>
+                    <li><strong>White-Glove Support</strong> - Dedicated account manager who knows your business inside and out</li>
+                    <li><strong>Priority Everything</strong> - You're at the front of the line for all support and requests</li>
+                    <li>First 1,000 call minutes FREE, then 15¢/min</li>
+                </ul>
+
+                <div class="tier-for">
+                    <p>"You're scaling fast and need a complete tech + marketing team without the overhead"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12: Side-by-Side Tier Comparison -->
+    <div class="slide slide-12 problem-slide">
+        <div class="slide-number">12</div>
+        <h2>At A Glance: Choose Your Level</h2>
+        <div class="tier-container">
+            <div class="tier-card core">
+                <div class="tier-badge">CORE</div>
+                <div class="tier-price">$15<span style="font-size: 1rem; font-weight: 400;">/hr</span></div>
+                <p style="text-align: center; margin: 1rem 0; font-weight: 600; color: var(--navy);">The Foundation</p>
+                <ul style="list-style: none; font-size: 0.95rem;">
+                    <li style="padding: 0.5rem 0;">✓ AI Voice (inbound/outbound)</li>
+                    <li style="padding: 0.5rem 0;">✓ CRM & Pipeline</li>
+                    <li style="padding: 0.5rem 0;">✓ SMS & Email Automation</li>
+                    <li style="padding: 0.5rem 0;">✓ Calendar Booking</li>
+                    <li style="padding: 0.5rem 0;">✓ 1,000 free minutes/mo</li>
+                </ul>
+            </div>
+
+            <div class="tier-card growth">
+                <div class="tier-badge">GROWTH</div>
+                <div class="tier-price">$20<span style="font-size: 1rem; font-weight: 400;">/hr</span></div>
+                <p style="text-align: center; margin: 1rem 0; font-weight: 600; color: var(--navy);">Full Marketing Team</p>
+                <ul style="list-style: none; font-size: 0.95rem;">
+                    <li style="padding: 0.5rem 0;">✓ Everything in Core</li>
+                    <li style="padding: 0.5rem 0;">✓ Social Media Management</li>
+                    <li style="padding: 0.5rem 0;">✓ Pro Email & SMS Design</li>
+                    <li style="padding: 0.5rem 0;">✓ Custom Email Designs</li>
+                    <li style="padding: 0.5rem 0;">✓ Physical Materials</li>
+                </ul>
+            </div>
+
+            <div class="tier-card elite">
+                <div class="tier-badge">ELITE</div>
+                <div class="tier-price">$25<span style="font-size: 1rem; font-weight: 400;">/hr</span></div>
+                <p style="text-align: center; margin: 1rem 0; font-weight: 600; color: var(--navy);">Social & Ads Powerhouse</p>
+                <ul style="list-style: none; font-size: 0.95rem;">
+                    <li style="padding: 0.5rem 0;">✓ Everything in Growth</li>
+                    <li style="padding: 0.5rem 0;">✓ Professional Ad Management</li>
+                    <li style="padding: 0.5rem 0;">✓ Lookalike Targeting</li>
+                    <li style="padding: 0.5rem 0;">✓ Developer Team</li>
+                    <li style="padding: 0.5rem 0;">✓ Dedicated Account Manager</li>
+                    <li style="padding: 0.5rem 0;">✓ White-Glove Support</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 13: Capacity Comparison -->
+    <div class="slide slide-13">
+        <div class="slide-number">13</div>
+        <h2>Adding Capacity vs. Adding Headcount</h2>
+        <div class="comparison-split">
+            <div class="comparison-side old">
+                <h3>Hiring Another Person</h3>
+                <ul class="comparison-list">
+                    <li>$15-$25/hour + benefits</li>
+                    <li>Works 40 hours/week</li>
+                    <li>Needs vacation, sick days, coverage</li>
+                    <li>Requires training and onboarding time</li>
+                    <li>Limited to one location at a time</li>
+                    <li>Turnover means starting over</li>
+                </ul>
+            </div>
+            <div class="comparison-side new">
+                <h3>Adding IntellaBooks to Your Team</h3>
+                <ul class="comparison-list">
+                    <li>$15-$25/hour (based on tier)</li>
+                    <li>Available 24/7/365 (168 hrs/week)</li>
+                    <li>Never needs time off—always backing up your team</li>
+                    <li>Ready day one—no training required</li>
+                    <li>Works across all locations simultaneously</li>
+                    <li>Handles the overflow so your people can focus</li>
+                </ul>
+            </div>
+        </div>
+        <div class="bottom-line">
+            Same hourly investment. Infinite capacity. Your team stays focused on high-value work.
+        </div>
+    </div>
+
+    <!-- Slide 14: Proof -->
+    <div class="slide slide-14">
+        <div class="slide-number">14</div>
+        <h2>Already Trusted By Smart Operators</h2>
+        <div class="feature-grid" style="max-width: 900px;">
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 style="color: var(--dark-gray);">Tax Professionals</h3>
+                <p style="color: var(--dark-gray);">Reactivating 2025 clients automatically</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3 style="color: var(--dark-gray);">Insurance Agencies</h3>
+                <p style="color: var(--dark-gray);">Policy renewals that never get missed</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏡</div>
+                <h3 style="color: var(--dark-gray);">Real Estate Teams</h3>
+                <p style="color: var(--dark-gray);">Listing appointments booked 24/7</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💆</div>
+                <h3 style="color: var(--dark-gray);">Medical Spas</h3>
+                <p style="color: var(--dark-gray);">Patient reactivation on autopilot</p>
+            </div>
+        </div>
+        <p style="margin-top: 3rem; font-size: 1.5rem; font-weight: 600; color: var(--white); text-align: center;">
+            Average client saves 15+ hours per week while closing 30% more deals
+        </p>
+    </div>
+
+    <script>
+        // Navigation dots
+        const slides = document.querySelectorAll('.slide');
+        const navDots = document.getElementById('navDots');
+
+        slides.forEach((slide, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('nav-dot');
+            if (index === 0) dot.classList.add('active');
+            
+            dot.addEventListener('click', () => {
+                slide.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            navDots.appendChild(dot);
+        });
+
+        // Update active dot on scroll
+        const observerOptions = {
+            root: null,
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const index = Array.from(slides).indexOf(entry.target);
+                    document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+                        dot.classList.toggle('active', i === index);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        slides.forEach(slide => observer.observe(slide));
+
+        // Add staggered animation delays
+        slides.forEach((slide, index) => {
+            slide.style.animationDelay = `${index * 0.05}s`;
+        });
+    </script>
+</body>
+</html>
